@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Tristan · krümel.me</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">krümel<span>.me</span></a>
+  <nav aria-label="Hauptnavigation">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#server">Server</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+  <section id="home">
+    <p class="kicker">&gt; whoami: <span id="typed">tristan</span><span class="cursor" aria-hidden="true"></span></p>
+    <h1>Ich baue Sachen.<br><em>Manche krümeln.</em></h1>
+    <p>Apps, Spiele, Boxen und ein Homelab. Hier liegt, woran ich so bastle.</p>
+    <a class="btn" href="#projects">ls projects/</a>
+    <form id="term" autocomplete="off">
+      <label for="cmd">tristan@krümel:~$</label>
+      <input id="cmd" spellcheck="false" autocapitalize="off" placeholder="help">
+    </form>
+    <p id="out" role="status"></p>
+  </section>
+
+  <section id="about">
+    <h2>about</h2>
+    <p>Ich probiere Dinge gern selbst aus: vom eigenen Server über eine iOS-App bis zum Lautsprecher aus der Werkstatt. Diese Seite ist meine Spielwiese.</p>
+  </section>
+
+  <section id="projects">
+    <h2>projects</h2>
+    <p id="repo-status" role="status">lade repos ...</p>
+    <div class="grid" id="repos"></div>
+  </section>
+
+  <section id="server">
+    <h2>server</h2>
+    <p>Die Live-Karte vom Grillbuben-SMP.</p>
+    <iframe id="map" title="BlueMap-Karte vom Minecraft-Server" data-src="https://xn--krmel-lva.me/karte/#world:270:65:10:280:0.6:0.83:0:0:perspective" allowfullscreen></iframe>
+    <a class="btn" href="https://xn--krmel-lva.me/karte/#world:270:65:10:280:0.6:0.83:0:0:perspective" target="_blank" rel="noopener">karte groß öffnen</a>
+  </section>
+
+  <section id="contact">
+    <h2>contact</h2>
+    <p>Schreib mir:</p>
+    <a class="btn" href="mailto:t.bauch@proton.me">t.bauch@proton.me</a>
+  </section>
+</main>
+<footer>© <span id="year">2026</span> krümel.me</footer>
+<script src="script.js"></script>
+</body>
+</html>
