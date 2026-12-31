@@ -13,7 +13,7 @@ WEB="${1:-}"
 if [ -z "$WEB" ] && [ -r "$CADDYFILE" ]; then
   # den root-Ordner nehmen, in dem die jetzige Krümellab-Startseite liegt
   while read -r dir; do
-    if grep -qs "Krümellab" "$dir/index.html"; then WEB="$dir"; break; fi
+    if grep -qsE "Krümellab|Tristan · krümel.me" "$dir/index.html"; then WEB="$dir"; break; fi
   done < <(awk '$1=="root"{print $NF}' "$CADDYFILE")
 fi
 [ -n "$WEB" ] || stop "Website-Ordner nicht gefunden. Aufruf: bash setup.sh /pfad/zum/ordner"
