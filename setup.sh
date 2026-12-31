@@ -5,7 +5,7 @@ REPO="$(cd "$(dirname "$0")" && pwd)"
 CADDYFILE="${CADDYFILE:-/etc/caddy/Caddyfile}"
 stop() { echo "FEHLER: $*" >&2; exit 1; }
 
-for tool in git rsync crontab; do
+for tool in git rsync crontab python3; do
   command -v "$tool" >/dev/null || stop "$tool fehlt (sudo apt install git rsync cron)"
 done
 
@@ -22,14 +22,13 @@ fi
 
 BACKUP="$HOME/website-backup-$(date +%Y%m%d-%H%M%S)"
 cp -a "$WEB" "$BACKUP"
-if [ ! -e "$WEB/lab.html" ] && grep -qs "Krümellab" "$WEB/index.html"; then
-  cp "$WEB/index.html" "$WEB/lab.html"
-fi
 
-SYNC="rsync -rlt --exclude='.git*' --exclude='*.sh' --exclude='README.md' '$REPO/' '$WEB/'"
+SYNC="rsync -rlt --exclude='.git*' --exclude='*.sh' --exclude='*.py' --exclude='README.md' '$REPO/' '$WEB/'"
 eval "$SYNC"
 JOB="*/5 * * * * cd '$REPO' && git pull -q --ff-only && $SYNC # kruemel-portfolio"
-{ crontab -l 2>/dev/null | grep -v '# kruemel-portfolio$' || true; echo "$JOB"; } | crontab -
+# Spielerzahl des Minecraft-Netzwerks jede Minute nach status.json schreiben
+STATUS="* * * * * python3 '$REPO/status.py' '$WEB/status.json' >/dev/null 2>&1 # kruemel-portfolio"
+{ crontab -l 2>/dev/null | grep -v '# kruemel-portfolio$' || true; echo "$JOB"; echo "$STATUS"; } | crontab -
 
 echo "Fertig. Live in: $WEB"
 echo "Sicherung:       $BACKUP"

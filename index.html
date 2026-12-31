@@ -17,9 +17,8 @@
 <main>
   <section id="home">
     <p class="kicker">&gt; whoami: <span id="typed">tristan</span><span class="cursor" aria-hidden="true"></span></p>
-    <h1>Ich baue Sachen.<br><em>Manche krümeln.</em></h1>
+    <h1>Ich baue Sachen.</h1>
     <p>Apps, Spiele, Boxen und ein Homelab. Hier liegt, woran ich so bastle.</p>
-    <a class="btn" href="#projects">ls projects/</a>
     <form id="term" autocomplete="off">
       <label for="cmd">tristan@krümel:~$</label>
       <input id="cmd" spellcheck="false" autocapitalize="off" placeholder="help">
@@ -29,7 +28,19 @@
 
   <section id="about">
     <h2>about</h2>
-    <p>Ich probiere Dinge gern selbst aus: vom eigenen Server über eine iOS-App bis zum Lautsprecher aus der Werkstatt. Diese Seite ist meine Spielwiese.</p>
+    <p>Ich mache gerade eine Ausbildung zum Schreiner und probiere nebenbei Dinge gern selbst aus: vom eigenen Server über eine iOS-App bis zum Lautsprecher aus der Werkstatt. Ich arbeite viel mit KI. Diese Seite ist meine Spielwiese.</p>
+    <h3>skills</h3>
+    <div class="skills">
+      <div><h4>ki</h4><ul class="tags"><li>LLMs</li><li>Lokale LLMs</li><li>KI-Tools</li></ul></div>
+      <div><h4>server &amp; netzwerk</h4><ul class="tags"><li>Linux</li><li>Kali Linux</li><li>Docker</li><li>Caddy</li><li>Tailscale</li></ul></div>
+      <div><h4>code &amp; hardware</h4><ul class="tags"><li>HTML, CSS, JavaScript</li><li>SwiftUI</li><li>ESP32</li><li>LED-Steuerung (WLED)</li></ul></div>
+      <div><h4>veranstaltungstechnik</h4><ul class="tags"><li>PA-Systeme</li><li>DMX-Lichtsteuerung</li></ul></div>
+    </div>
+    <h3>lab</h3>
+    <div class="grid">
+      <article><h3>ultra</h3><p>Laptop, läuft als Server.</p><dl><dt>Modell</dt><dd>ASUS Zenbook UX32VD</dd><dt>CPU</dt><dd>Intel Core i7-3517U</dd><dt>RAM</dt><dd>10 GB</dd><dt>Grafik</dt><dd>NVIDIA GT 620M</dd><dt>System</dt><dd>Ubuntu 26.04 LTS</dd></dl></article>
+      <article><h3>nexus</h3><p>Raspberry Pi.</p><dl><dt>Modell</dt><dd>Raspberry Pi 4</dd><dt>RAM</dt><dd>4 GB</dd><dt>System</dt><dd>Debian Linux</dd></dl></article>
+    </div>
   </section>
 
   <section id="projects">
@@ -40,18 +51,56 @@
 
   <section id="server">
     <h2>server</h2>
-    <p>Die Live-Karte vom Grillbuben-SMP.</p>
-    <iframe id="map" title="BlueMap-Karte vom Minecraft-Server" data-src="https://xn--krmel-lva.me/karte/#world:270:65:10:280:0.6:0.83:0:0:perspective" allowfullscreen></iframe>
-    <a class="btn" href="https://xn--krmel-lva.me/karte/#world:270:65:10:280:0.6:0.83:0:0:perspective" target="_blank" rel="noopener">karte groß öffnen</a>
+    <p class="online"><span class="led" aria-hidden="true"></span>minecraft-netzwerk <strong id="online">–</strong> <span id="online-text">keine daten</span></p>
+    <iframe id="map" title="BlueMap-Karte vom Minecraft-Server" data-src="https://xn--krmel-lva.me/karte/ansicht/#world:270:65:10:280:0.6:0.83:0:0:perspective" allowfullscreen></iframe>
+    <p class="maplink"><a href="https://xn--krmel-lva.me/karte/ansicht/#world:270:65:10:280:0.6:0.83:0:0:perspective" target="_blank" rel="noopener">karte groß öffnen ↗</a></p>
+    <div class="modes" role="group" aria-label="Minigame-Stats">
+      <button type="button" data-show="smash" aria-pressed="true"><svg class="px" viewBox="0 0 7 7" fill="#d71921" aria-hidden="true"><path d="M0 0h1v1h-1zM3 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1z"/></svg>smash</button>
+      <button type="button" data-show="battleroyale" aria-pressed="false"><svg class="px" viewBox="0 0 7 7" fill="#ff8a75" aria-hidden="true"><path d="M3 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM3 6h1v1h-1z"/></svg>battle royale</button>
+      <button type="button" data-show="skywars" aria-pressed="false"><svg class="px" viewBox="0 0 7 7" fill="#f2f2f2" aria-hidden="true"><path d="M2 1h1v1h-1zM3 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1z"/></svg>skywars</button>
+    </div>
+    <div class="board">
+      <div data-mode="smash"><ol class="ranking"></ol></div>
+      <div data-mode="battleroyale" hidden><ol class="ranking"></ol></div>
+      <div data-mode="skywars" hidden><p>kommt bald</p></div>
+    </div>
   </section>
 
   <section id="contact">
     <h2>contact</h2>
-    <p>Schreib mir:</p>
-    <a class="btn" href="mailto:t.bauch@proton.me">t.bauch@proton.me</a>
+    <ul class="links-list">
+      <li><a href="mailto:t.bauch@proton.me"><svg class="px" viewBox="0 0 7 7" fill="#d71921" aria-hidden="true"><path d="M0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1z"/></svg><span>mail</span><em>t.bauch@proton.me</em></a></li>
+      <li><a href="https://github.com/Tris321" target="_blank" rel="noopener"><svg class="px" viewBox="0 0 7 7" fill="#ff8a75" aria-hidden="true"><path d="M2 1h1v1h-1zM4 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1z"/></svg><span>github</span><em>Tris321</em></a></li>
+      <li><div><svg class="px" viewBox="0 0 7 7" fill="#f2f2f2" aria-hidden="true"><path d="M2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1z"/></svg><span>instagram</span><em>folgt</em></div></li>
+      <li><div><svg class="px" viewBox="0 0 7 7" fill="#d71921" aria-hidden="true"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1z"/></svg><span>youtube</span><em>folgt</em></div></li>
+      <li><div><svg class="px" viewBox="0 0 7 7" fill="#ff8a75" aria-hidden="true"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM1 6h1v1h-1z"/></svg><span>discord</span><em>folgt</em></div></li>
+    </ul>
+  </section>
+  <section id="impressum">
+    <h2>impressum</h2>
+    <h3>angaben gemäß § 5 DDG</h3>
+    <p>Name: Tristan Bauch<br>Anschrift: <span class="leer">wird ergänzt</span></p>
+    <h3>kontakt</h3>
+    <p>E-Mail: <a href="mailto:t.bauch@proton.me">t.bauch@proton.me</a></p>
+    <h3>zweiter kontaktweg</h3>
+    <form id="nano" autocomplete="on">
+      <div class="nano-bar">GNU nano &nbsp; nachricht.sh</div>
+      <label>NAME=<input name="name" required></label>
+      <label>EMAIL=<input name="email" type="email" required></label>
+      <label>BETREFF=<input name="betreff" required></label>
+      <label class="msg">MSG=<textarea name="msg" rows="4" required></textarea></label>
+      <button type="submit">$ ./nachricht.sh</button>
+      <p class="hint">Öffnet dein Mailprogramm mit der fertigen Nachricht.</p>
+    </form>
+    <h3>haftung für inhalte</h3>
+    <p>Für eigene Inhalte auf dieser Seite bin ich nach den allgemeinen Gesetzen verantwortlich. Werden mir Rechtsverletzungen bekannt, entferne ich die betroffenen Inhalte umgehend.</p>
+    <h3>haftung für links</h3>
+    <p>Auf die Inhalte verlinkter Seiten habe ich keinen Einfluss. Verantwortlich ist der jeweilige Betreiber. Erfahre ich von einem Rechtsverstoß, entferne ich den Link.</p>
+    <h3>urheberrecht</h3>
+    <p>Meine Inhalte auf dieser Seite unterliegen dem deutschen Urheberrecht. Eine Verwendung außerhalb der gesetzlichen Grenzen braucht meine Zustimmung.</p>
   </section>
 </main>
-<footer>© <span id="year">2026</span> krümel.me</footer>
+<footer>© <span id="year">2026</span> krümel.me · <a href="#impressum">impressum</a></footer>
 <script src="portfolio.js"></script>
 </body>
 </html>
