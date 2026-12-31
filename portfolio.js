@@ -47,6 +47,9 @@ show();
 // Projekte von GitHub laden (nur öffentliche Repos)
 const GITHUB_USER = 'Tris321';
 
+// Baustatus kommt aus den Topics des Repos
+const STATUS = { geplant: 'geplant', 'in-arbeit': 'in arbeit', fertig: 'fertig' };
+
 async function loadRepos() {
   const status = document.getElementById('repo-status');
   if (!GITHUB_USER) { status.textContent = 'GITHUB_USER in script.js fehlt'; return; }
@@ -62,7 +65,27 @@ async function loadRepos() {
       const links = el('p', '');
       links.className = 'links';
       links.append(link);
-      card.append(el('h3', r.name), el('p', r.description || 'Keine Beschreibung.'), el('p', r.language || ''), links);
+      // Website-Feld des Repos, z. B. MakerWorld oder ein Video
+      if (/^https?:\/\//.test(r.homepage || '')) {
+        const more = el('a', new URL(r.homepage).hostname.replace(/^www\./, ''));
+        more.href = r.homepage;
+        links.append(more);
+      }
+      // Titelbild: cover.jpg im Hauptordner des Repos, ohne Datei kein Bild
+      const cover = el('img', '');
+      cover.className = 'cover';
+      cover.alt = '';
+      cover.onerror = () => cover.remove();
+      cover.src = `https://raw.githubusercontent.com/${r.full_name}/${r.default_branch}/cover.jpg`;
+      card.append(cover, el('h3', r.name));
+      const topic = Object.keys(STATUS).find(t => r.topics?.includes(t));
+      if (topic) {
+        const badge = el('p', STATUS[topic]);
+        badge.className = 'status';
+        badge.dataset.status = topic;
+        card.append(badge);
+      }
+      card.append(el('p', r.description || 'Keine Beschreibung.'), el('p', r.language || ''), links);
       return card;
     }));
     status.textContent = repos.length ? '' : 'noch keine öffentlichen repos';
