@@ -3,37 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#111113">
 <meta name="description" content="Wie Tristans Homelab zusammenhängt, was gerade läuft und welche Befehle helfen.">
-<title>Homelab-Wiki · krümel.me</title>
-<link rel="stylesheet" href="../portfolio.css">
+<title>Homelab-Wiki</title>
 <link rel="stylesheet" href="wiki.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="../">krümel<span>.me</span></a>
-  <nav aria-label="Wiki">
-    <a href="#status">Status</a><a href="#karte">Karte</a><a href="#befehle">Befehle</a><a href="#hilfe">Hilfe</a><a href="#glossar">Glossar</a><a href="#privat">Privat</a>
-  </nav>
-</header>
-<main>
+<a class="skip" href="#inhalt" id="skip">Zum Inhalt</a>
+<div id="leiste-oben">
+  <button type="button" id="menue" aria-expanded="false" aria-controls="seitenleiste">Menü</button>
+  <div id="suche-oben"></div>
+</div>
+<div id="schleier" hidden></div>
+<aside id="seitenleiste">
+  <a class="marke" href="#status">Homelab-Wiki</a>
   <form id="suche" role="search">
-    <label for="q">suche:~$</label>
-    <input id="q" type="search" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="z. B. filme, platte voll, neu starten">
+    <input id="q" type="search" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Wiki durchsuchen" placeholder="Suchen">
     <kbd aria-hidden="true">/</kbd>
   </form>
+  <nav id="baum" aria-label="Wiki"></nav>
+  <a class="raus" href="../#server">Zurück zu krümel.me</a>
+</aside>
+<main id="inhalt" tabindex="-1">
+  <p id="pfad"></p>
 
-  <section id="treffer" hidden><h2>treffer</h2><p id="treffer-zahl" role="status"></p><div id="treffer-liste"></div></section>
+  <section id="treffer" hidden><h1>Suche</h1><p id="treffer-zahl" role="status"></p><div id="treffer-liste"></div></section>
 
   <section id="status">
-    <h2>homelab</h2>
+    <h1>Übersicht</h1>
     <p>Was bei mir zu Hause läuft, wie es zusammenhängt und was hilft, wenn es klemmt.</p>
     <p id="lage" role="status">Status wird geladen.</p>
     <div id="bretter"></div>
   </section>
 
   <section id="karte">
-    <h2>karte</h2>
+    <h1>Karte</h1>
     <p>Klick auf ein Teil. Koralle ist, was es braucht. Rot ist, was ohne es ausfällt.</p>
     <div id="plan"><svg id="kabel" aria-hidden="true"></svg></div>
     <div id="plan-info" aria-live="polite"></div>
@@ -42,30 +46,26 @@
   <section id="dienst"><div id="dienst-inhalt"></div></section>
 
   <section id="befehle">
-    <h2>befehle</h2>
+    <h1 id="befehle-titel">Befehle</h1>
     <p>Unterstrichene Felder im Befehl kannst du ändern, dann kopieren.</p>
     <div id="filter"></div>
     <div id="befehl-liste"></div>
   </section>
 
-  <section id="hilfe">
-    <h2>hilfe</h2>
-    <p>Such dir aus, was passt, und geh die Schritte der Reihe nach durch.</p>
-    <div id="hilfe-liste"></div>
-  </section>
+  <section id="hilfe"><div id="hilfe-inhalt"></div></section>
 
-  <section id="glossar"><h2>glossar</h2><dl id="glossar-liste"></dl></section>
+  <section id="glossar"><h1>Glossar</h1><dl id="glossar-liste"></dl></section>
 
   <section id="privat">
-    <h2>privat</h2>
+    <h1>Private Angaben</h1>
     <p>Adressen, Ordner und interne Dienste stehen nicht auf dieser öffentlichen Seite. Wer die passende Datei hat, lädt sie hier und sieht dann alles.</p>
     <p>Die Datei bleibt in diesem Browser und wird nirgendwohin geschickt. An fremden Geräten nicht laden.</p>
     <p class="knoepfe"><label class="knopf">Datei laden<input type="file" id="privat-datei" accept=".json,application/json"></label>
     <button type="button" class="knopf" id="privat-weg" hidden>Aus diesem Browser löschen</button></p>
     <p id="privat-status" role="status"></p>
   </section>
+  <footer><a href="../#impressum">Impressum</a></footer>
 </main>
-<footer>© krümel.me · <a href="../#impressum">impressum</a></footer>
 <script src="daten.js"></script>
 <script src="wiki.js"></script>
 </body>

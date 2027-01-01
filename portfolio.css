@@ -54,7 +54,7 @@ section{width:calc(100% - 2rem);margin:2rem auto;padding:clamp(1.5rem,5vw,3.5rem
 #home{min-height:0;margin-block:auto;padding-top:clamp(1.5rem,5vw,3.5rem)}
 main{display:flex;flex-direction:column}
 section article{background:#121212}
-#about>h3{margin:2rem 0 .8rem}
+#about>h3,#server>h3{margin:2rem 0 .8rem}#server>h2+h3{margin-top:0}
 .tags{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
 .tags li{border:1px solid var(--line);border-radius:99px;padding:.3rem .9rem}
 dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;margin-top:.8rem}

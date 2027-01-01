@@ -36,6 +36,11 @@ const vorschlaege = {
 for (const [name, liste] of Object.entries(vorschlaege))
   document.body.append(el('datalist', { id: 'v-' + name }, ...liste.map(value => el('option', { value }))));
 
+const glatt = s => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+const kurzname = g => glatt(g).replace(/[^a-z0-9]+/g, '-');
+const hilfe = Object.fromEntries(WIKI.hilfe.map(h => [h.id, h]));
+const gruppen = [...new Set(WIKI.befehle.map(b => b.gruppe))];
+
 // ---- Live-Status ----
 let live = null; // { id: true/false } oder null, wenn keine frischen Daten da sind
 const gebraucht = id => WIKI.dienste.filter(d => d.braucht.includes(id) && d.id !== id);
@@ -111,19 +116,20 @@ function befehlKarte(b, werte = {}) {
     code.append(feld);
   }
   const text = () => [...code.childNodes].map(n => n.nodeName === 'INPUT' ? n.value : n.textContent).join('');
-  const knopf = el('button', { type: 'button', className: 'kopieren' }, 'kopieren');
+  const knopf = el('button', { type: 'button', className: 'kopieren' }, 'Kopieren');
   knopf.setAttribute('aria-label', 'Befehl kopieren: ' + b.titel);
   knopf.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(text()); knopf.textContent = 'kopiert'; }
+    try { await navigator.clipboard.writeText(text()); knopf.textContent = 'Kopiert'; }
     catch { knopf.textContent = 'ging nicht'; }
-    setTimeout(() => knopf.textContent = 'kopieren', 1500);
+    setTimeout(() => knopf.textContent = 'Kopieren', 1500);
   });
   const karte = el('div', { className: 'befehl' },
-    el('h4', {}, b.titel),
+    el('h3', {}, b.titel),
     el('p', { className: 'marken' }, el('span', {}, ORT[b.ort]), el('span', { className: 'art' }, ART[b.art])),
     el('div', { className: 'konsole' }, el('pre', {}, code), b.id === 'abbrechen' ? null : knopf),
     el('p', {}, b.was), el('p', { className: 'wofuer' }, b.wofuer));
   karte.dataset.art = b.art;
+  karte.dataset.befehl = b.id;
   return karte;
 }
 function schritte(liste) {
@@ -131,31 +137,32 @@ function schritte(liste) {
     el('p', {}, s.t, s.d ? ' ' : null, s.d ? el('a', { href: '#dienst/' + s.d }, dienst[s.d].name + ' öffnen') : null),
     ...(s.b ?? []).map(id => befehlKarte(befehl[id], s.werte)))));
 }
-const hilfeBlock = h => {
-  const d = el('details', { id: 'hilfe-' + h.id }, el('summary', {}, h.titel));
-  // Inhalt erst beim Öffnen bauen
-  d.addEventListener('toggle', () => { if (d.open && d.children.length === 1) d.append(schritte(h.schritte)); });
-  return d;
-};
+const hilfeZeile = h => el('a', { href: '#hilfe/' + h.id, className: 'zeile nur-text' }, el('b', {}, h.titel));
+function hilfeZeigen(id) {
+  const h = hilfe[id];
+  $('hilfe-inhalt').replaceChildren(...(h ? [el('h1', {}, h.titel), schritte(h.schritte)]
+    : [el('h1', {}, 'Hilfe'), el('p', {}, 'Such dir aus, was passt, und geh die Schritte der Reihe nach durch.'),
+      el('div', { className: 'liste' }, ...WIKI.hilfe.map(hilfeZeile))]));
+}
 
 // ---- Dienstseite ----
 function dienstZeigen(id) {
   const d = dienst[id], ziel = $('dienst-inhalt');
-  if (!d) { ziel.replaceChildren(el('h2', {}, 'nicht gefunden'), el('p', {}, el('a', { href: '#status' }, 'Zur Übersicht'))); return; }
+  if (!d) { ziel.replaceChildren(el('h1', {}, 'Nicht gefunden'), el('p', {}, el('a', { href: '#status' }, 'Zur Übersicht'))); return; }
   const kopf = el('div', { className: 'kopf' }, el('i', { className: 'lampe' }), el('span', { className: 'wort' }), el('span', { className: 'ursache' }));
   kopf.dataset.dienst = id;
   faerben(kopf);
-  const gruppe = (titel, liste, leer) => el('div', {}, el('h3', {}, titel), ...(liste.length ? liste.map(dienstZeile) : [el('p', { className: 'leer' }, leer)]));
+  const gruppe = (titel, liste, leer) => el('div', {}, el('h2', {}, titel), ...(liste.length ? liste.map(dienstZeile) : [el('p', { className: 'leer' }, leer)]));
   const info = d.privat ?? (d.nurPrivat ? d.info : null);
   ziel.replaceChildren(...[
-    el('h2', {}, d.name), kopf, el('p', {}, d.text ?? d.kurz),
+    el('h1', {}, d.name), kopf, el('p', {}, d.text ?? d.kurz),
     d.links ? el('p', { className: 'links' }, ...d.links.map(([t, href]) => el('a', { href }, t))) : null,
-    info ? el('div', { className: 'geheim' }, el('h3', {}, 'nur für dich'), el('dl', {}, ...Object.entries(info).flatMap(([k, v]) =>
+    info ? el('div', { className: 'geheim' }, el('h2', {}, 'Nur für dich'), el('dl', {}, ...Object.entries(info).flatMap(([k, v]) =>
       [el('dt', {}, k), el('dd', {}, /^https?:\/\//.test(v) ? el('a', { href: v }, v) : String(v))]))) : null,
     el('div', { className: 'zwei' },
-      gruppe('braucht', d.braucht.map(i => dienst[i]).filter(Boolean), 'Nichts davon, steht für sich.'),
-      gruppe('fällt mit aus', gebraucht(id), 'Nichts.')),
-    d.defekt?.length ? el('h3', {}, 'wenn es nicht geht') : null,
+      gruppe('Braucht', d.braucht.map(i => dienst[i]).filter(Boolean), 'Nichts davon, steht für sich.'),
+      gruppe('Fällt mit aus', gebraucht(id), 'Nichts.')),
+    d.defekt?.length ? el('h2', {}, 'Wenn es nicht geht') : null,
     d.defekt?.length ? schritte(d.defekt) : null,
   ].filter(Boolean));
 }
@@ -168,7 +175,7 @@ function kette(id, weiter, set = new Set()) {
 }
 function planBauen() {
   for (const o of WIKI.orte) {
-    $('plan').append(el('div', { className: 'spalte' }, el('h3', {}, o.name), el('p', {}, o.text),
+    $('plan').append(el('div', { className: 'spalte' }, el('h2', {}, o.name), el('p', {}, o.text),
       ...WIKI.dienste.filter(d => d.ort === o.id).map(d => {
         const k = el('button', { type: 'button', className: 'knoten' + (d.geraet ? ' geraet' : '') },
           el('i', { className: 'lampe' }), d.name, el('span', { className: 'wort nur-vorlesen' }));
@@ -190,7 +197,7 @@ function waehlen(id) {
     k.dataset.rolle = !id ? '' : i === id ? 'selbst' : rauf.has(i) ? 'braucht' : runter.has(i) ? 'folge' : 'egal';
   });
   const d = dienst[id], namen = s => [...s].map(i => dienst[i].name).join(', ');
-  $('plan-info').replaceChildren(...(d ? [el('h3', {}, d.name), el('p', {}, d.text ?? d.kurz),
+  $('plan-info').replaceChildren(...(d ? [el('h2', {}, d.name), el('p', {}, d.text ?? d.kurz),
     el('p', {}, rauf.size ? 'Braucht: ' + namen(rauf) + '.' : 'Braucht nichts anderes.'),
     el('p', {}, runter.size ? 'Fällt mit aus: ' + namen(runter) + '.' : 'Sonst fällt nichts mit aus.'),
     el('p', {}, el('a', { href: '#dienst/' + id }, 'Seite öffnen'))] : []));
@@ -220,9 +227,8 @@ function kabelZeichnen() {
 }
 
 // ---- Suche ----
-const glatt = s => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
 const index = [
-  ...WIKI.hilfe.map(h => ({ titel: h.titel, rest: h.such + ' ' + h.schritte.map(s => s.t).join(' '), art: 'hilfe', bau: () => hilfeBlock(h) })),
+  ...WIKI.hilfe.map(h => ({ titel: h.titel, rest: h.such + ' ' + h.schritte.map(s => s.t).join(' '), art: 'hilfe', bau: () => hilfeZeile(h) })),
   ...WIKI.dienste.map(d => ({ titel: d.name, rest: [d.kurz, d.text, d.such, ...Object.values(d.privat ?? d.info ?? {})].join(' '), art: 'dienste', bau: () => dienstZeile(d) })),
   ...WIKI.befehle.map(b => ({ titel: b.titel, rest: [b.cmd, b.was, b.wofuer, b.such, b.gruppe].join(' '), art: 'befehle', bau: () => befehlKarte(b) })),
   ...WIKI.glossar.map(([w, t]) => ({ titel: w, rest: t, art: 'glossar', bau: () => el('p', {}, el('b', {}, w + ': '), t) })),
@@ -251,61 +257,139 @@ function trefferZeigen() {
     : `Nichts zu „${text}“ gefunden. Probier ein einzelnes Wort oder sieh unter Hilfe nach.`;
   $('treffer-liste').replaceChildren(...['hilfe', 'dienste', 'befehle', 'glossar'].flatMap(art => {
     const teil = funde.filter(f => f.art === art).slice(0, 12);
-    return teil.length ? [el('h3', {}, art), ...teil.map(f => f.bau())] : [];
+    return teil.length ? [el('h2', {}, { hilfe: 'Hilfe', dienste: 'Geräte und Dienste', befehle: 'Befehle', glossar: 'Glossar' }[art]), ...teil.map(f => f.bau())] : [];
   }));
 }
 
 // ---- Befehlsbibliothek ----
-const filter = { gruppe: '', ort: '' };
-function befehleZeigen() {
-  const passt = WIKI.befehle.filter(b => (!filter.gruppe || b.gruppe === filter.gruppe)
-    && (!filter.ort || b.ort === filter.ort || (b.ort === 'beide' && filter.ort !== 'pc')));
-  const gruppen = [...new Set(passt.map(b => b.gruppe))];
-  $('befehl-liste').replaceChildren(...(gruppen.length ? gruppen.flatMap(g => [el('h3', {}, g), ...passt.filter(b => b.gruppe === g).map(b => befehlKarte(b))])
-    : [el('p', { className: 'leer' }, 'In dieser Auswahl gibt es keinen Befehl.')]));
+let ortFilter = '';
+function befehleZeigen(name) {
+  const gruppe = gruppen.find(g => kurzname(g) === name);
+  $('befehle-titel').textContent = gruppe ?? 'Alle Befehle';
+  const passt = WIKI.befehle.filter(b => (!gruppe || b.gruppe === gruppe)
+    && (!ortFilter || b.ort === ortFilter || (b.ort === 'beide' && ortFilter !== 'pc')));
+  $('befehl-liste').replaceChildren(...(passt.length ? gruppen.flatMap(g => {
+    const teil = passt.filter(b => b.gruppe === g);
+    return teil.length ? [gruppe ? null : el('h2', {}, g), ...teil.map(b => befehlKarte(b))].filter(Boolean) : [];
+  }) : [el('p', { className: 'leer' }, 'Hier gibt es in dieser Auswahl keinen Befehl.')]));
 }
 function filterBauen() {
-  const reihe = (name, titel, werte) => {
-    const r = el('div', { className: 'modes' });
-    r.setAttribute('role', 'group');
-    r.setAttribute('aria-label', titel);
-    for (const [wert, text] of werte) {
-      const k = el('button', { type: 'button' }, text);
-      k.setAttribute('aria-pressed', wert === '');
-      k.addEventListener('click', () => {
-        filter[name] = wert;
-        [...r.children].forEach(x => x.setAttribute('aria-pressed', x === k));
-        befehleZeigen();
-      });
-      r.append(k);
-    }
-    return r;
-  };
-  $('filter').append(
-    reihe('ort', 'Wo ausführen', [['', 'überall'], ['pc', 'am PC'], ['nexus', 'nexus'], ['ultra', 'ultra']]),
-    reihe('gruppe', 'Thema', [['', 'alle Themen'], ...[...new Set(WIKI.befehle.map(b => b.gruppe))].map(g => [g, g])]));
+  const reihe = $('filter');
+  reihe.setAttribute('role', 'group');
+  reihe.setAttribute('aria-label', 'Wo ausführen');
+  for (const [wert, text] of [['', 'Überall'], ['pc', 'Am PC'], ['nexus', 'nexus'], ['ultra', 'ultra']]) {
+    const k = el('button', { type: 'button' }, text);
+    k.dataset.ort = wert;
+    k.addEventListener('click', () => { ortSetzen(wert); befehleZeigen(seite().id); });
+    reihe.append(k);
+  }
+  ortSetzen('');
 }
+function ortSetzen(wert) {
+  ortFilter = wert;
+  document.querySelectorAll('#filter button').forEach(k => k.setAttribute('aria-pressed', k.dataset.ort === wert));
+}
+
+// ---- Seitenleiste ----
+function baumBauen() {
+  const link = (hash, text, d) => {
+    const a = el('a', { href: '#' + hash }, d ? el('i', { className: 'lampe' }) : null, el('span', {}, text),
+      d ? el('span', { className: 'wort nur-vorlesen' }) : null);
+    if (d) { a.dataset.dienst = d.id; faerben(a); }
+    return a;
+  };
+  const ast = (titel, ...kinder) => el('details', {}, el('summary', {}, titel), el('div', {}, ...kinder));
+  $('baum').append(
+    link('status', 'Übersicht'),
+    link('karte', 'Karte'),
+    ast('Geräte und Dienste', ...WIKI.orte.map(o => ast(o.name, ...WIKI.dienste.filter(d => d.ort === o.id).map(d => link('dienst/' + d.id, d.name, d))))),
+    ast('Hilfe', link('hilfe', 'Alle Anleitungen'), ...WIKI.hilfe.map(h => link('hilfe/' + h.id, h.titel))),
+    ast('Befehle', link('befehle', 'Alle Befehle'), ...gruppen.map(g => ast(g, link('befehle/' + kurzname(g), 'Ganze Gruppe'),
+      ...WIKI.befehle.filter(b => b.gruppe === g).map(b => link('befehl/' + b.id, b.titel))))),
+    link('glossar', 'Glossar'),
+    link('privat', 'Private Angaben'));
+  // oberste Ebene offen: man sieht sofort, was es gibt
+  $('baum').querySelectorAll(':scope > details').forEach(d => d.open = true);
+}
+function baumMarkieren(hash) {
+  for (const a of $('baum').querySelectorAll('a')) {
+    if (a.hash !== hash) { a.removeAttribute('aria-current'); continue; }
+    a.setAttribute('aria-current', 'page');
+    for (let p = a.parentElement; p !== $('baum'); p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+    // nur die Leiste rollen, nicht die Seite
+    const baum = $('baum'), r = a.getBoundingClientRect(), b = baum.getBoundingClientRect();
+    if (r.top < b.top || r.bottom > b.bottom) baum.scrollTop += r.top - b.top - b.height / 3;
+  }
+}
+const schmal = matchMedia('(max-width: 900px)');
+function menue(auf) {
+  document.body.classList.toggle('menue-auf', auf);
+  $('menue').setAttribute('aria-expanded', auf);
+  $('menue').textContent = auf ? 'Schließen' : 'Menü';
+  $('schleier').hidden = !auf;
+}
+$('menue').addEventListener('click', () => menue(!document.body.classList.contains('menue-auf')));
+$('schleier').addEventListener('click', () => menue(false));
+// Auf dem Handy steht die Suche oben, damit man die Treffer sieht
+function suchePlatz() {
+  if (schmal.matches) $('suche-oben').append($('suche'));
+  else $('baum').before($('suche'));
+  menue(false);
+}
+schmal.addEventListener('change', suchePlatz);
 
 // ---- Seiten ----
 const seiten = [...document.querySelectorAll('main > section')];
+function seite() {
+  const [name, id] = location.hash.slice(1).split('/');
+  return { name, id };
+}
+function pfadZeigen(name, id) {
+  const d = dienst[id], b = befehl[id], gruppe = b?.gruppe ?? gruppen.find(g => kurzname(g) === id);
+  const teile = name === 'dienst' && d ? ['Geräte und Dienste', WIKI.orte.find(o => o.id === d.ort).name, d.name]
+    : name === 'hilfe' && hilfe[id] ? [['Hilfe', '#hilfe'], hilfe[id].titel]
+    : (name === 'befehl' || name === 'befehle') && gruppe ? [['Befehle', '#befehle'], gruppe] : [];
+  $('pfad').replaceChildren(...teile.flatMap((t, i) => [i ? ' / ' : '', Array.isArray(t) ? el('a', { href: t[1] }, t[0]) : el('span', {}, t)]));
+  return teile.length ? [].concat(teile.at(-1))[0] : '';
+}
 function zeigen() {
   const suche = $('q').value.trim();
-  const [name, id] = location.hash.slice(1).split('/');
-  const aktiv = suche ? $('treffer') : seiten.find(s => s.id === name && name !== 'treffer') ?? $('status');
+  const { name, id } = seite();
+  const ziel = name === 'befehl' ? 'befehle' : name;
+  const aktiv = suche ? $('treffer') : seiten.find(s => s.id === ziel && ziel !== 'treffer') ?? $('status');
   seiten.forEach(s => s.hidden = s !== aktiv);
-  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + aktiv.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  if (suche) trefferZeigen();
-  else if (aktiv.id === 'dienst') dienstZeigen(id);
+  if (suche) { pfadZeigen(); trefferZeigen(); document.title = 'Suche · Homelab-Wiki'; return; }
+  if (aktiv.id === 'dienst') dienstZeigen(id);
+  else if (aktiv.id === 'hilfe') hilfeZeigen(id);
   else if (aktiv.id === 'karte') kabelZeichnen();
+  else if (aktiv.id === 'befehle') {
+    // Ein einzelner Befehl wird in seiner Gruppe gezeigt, egal welcher Filter aktiv war
+    if (name === 'befehl') ortSetzen('');
+    befehleZeigen(name === 'befehl' && befehl[id] ? kurzname(befehl[id].gruppe) : id);
+  }
+  const titel = pfadZeigen(name, id) || aktiv.querySelector('h1').textContent;
+  document.title = titel + ' · Homelab-Wiki';
+  baumMarkieren(location.hash || '#status');
 }
-addEventListener('hashchange', () => { $('q').value = ''; zeigen(); scrollTo({ top: 0, behavior: 'instant' }); });
-// Auch wenn der Link zur schon offenen Seite zeigt: Suche schließen
+function springen() {
+  const { name, id } = seite();
+  const k = name === 'befehl' && !$('q').value ? document.querySelector(`#befehl-liste [data-befehl="${CSS.escape(id ?? '')}"]`) : null;
+  if (!k) { scrollTo({ top: 0, behavior: 'instant' }); return; }
+  k.classList.add('gemeint');
+  k.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+addEventListener('hashchange', () => { $('q').value = ''; menue(false); zeigen(); springen(); });
+// Auch wenn der Link zur schon offenen Seite zeigt: Suche und Menü schließen
 document.addEventListener('click', e => {
-  if (e.target.closest?.('a[href^="#"]') && $('q').value) { $('q').value = ''; zeigen(); }
+  if (!e.target.closest?.('a[href^="#"]')) return;
+  menue(false);
+  if ($('q').value) { $('q').value = ''; zeigen(); springen(); }
 });
-$('q').addEventListener('input', zeigen);
-$('suche').addEventListener('submit', e => e.preventDefault());
+$('skip').addEventListener('click', e => { e.preventDefault(); $('inhalt').focus(); });
+$('q').addEventListener('input', () => { zeigen(); scrollTo({ top: 0, behavior: 'instant' }); });
+$('suche').addEventListener('submit', e => { e.preventDefault(); if (schmal.matches) $('q').blur(); });
 addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.body.classList.contains('menue-auf')) { menue(false); $('menue').focus(); }
   if (e.key === '/' && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); }
 });
 addEventListener('resize', kabelZeichnen);
@@ -327,14 +411,15 @@ $('privat-datei').addEventListener('change', async e => {
 $('privat-weg').addEventListener('click', () => { localStorage.removeItem(SPEICHER); location.reload(); });
 
 // ---- Start ----
-$('bretter').append(...WIKI.orte.map(o => el('div', { className: 'brett brett-' + o.id },
-  el('div', { className: 'etikett' }, el('h3', {}, o.name), el('span', {}, o.text)),
+$('bretter').append(...WIKI.orte.map(o => el('div', { className: 'liste' },
+  el('h2', {}, o.name), el('p', { className: 'leer' }, o.text),
   ...WIKI.dienste.filter(d => d.ort === o.id).map(dienstZeile))));
 planBauen();
 filterBauen();
-befehleZeigen();
-$('hilfe-liste').append(...WIKI.hilfe.map(hilfeBlock));
+baumBauen();
+suchePlatz();
 $('glossar-liste').append(...WIKI.glossar.flatMap(([w, t]) => [el('dt', {}, w), el('dd', {}, t)]));
 zeigen();
+springen();
 statusLaden();
 setInterval(statusLaden, 60000);
