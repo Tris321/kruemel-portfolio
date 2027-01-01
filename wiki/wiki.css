@@ -1,0 +1,110 @@
+/* Ergänzt portfolio.css: Terminal der Startseite, dazu Gerätefronten und Kassettenetiketten */
+[hidden]{display:none!important}
+main>section{max-width:68rem;margin-top:1rem}
+main section h3{text-transform:lowercase}
+.leer,.wofuer{color:var(--muted)}
+.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Suche */
+#suche{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;width:calc(100% - 2rem);max-width:68rem;margin:1.5rem auto 0;padding:.9rem 1.2rem;background:var(--card);border:1px solid var(--muted);border-radius:14px}
+#suche:focus-within{border-color:var(--accent)}
+#suche label{color:var(--accent)}
+#q{flex:1;min-width:9rem;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:16px;caret-color:var(--red)}
+#q::placeholder{color:var(--muted)}
+#q::-webkit-search-cancel-button{filter:invert(1) grayscale(1)}
+kbd{font:inherit;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 .5rem}
+@media (hover:none){kbd{display:none}}
+
+/* Lampen: Form und Wort zeigen den Zustand, nicht nur die Farbe */
+.lampe{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--muted)}
+[data-zustand=an]>.lampe{background:var(--accent);border-color:var(--accent);box-shadow:0 0 8px var(--accent)}
+[data-zustand=aus]>.lampe{border-color:var(--red);border-radius:0;background:var(--red)}
+[data-zustand=aus]>.wort{color:#ff5a61}
+
+/* Status: je Gerät eine Front mit Etikett */
+#lage{margin:.8rem 0 1.8rem;padding-left:.9rem;border-left:4px solid var(--line)}
+#lage[data-zustand=an]{border-color:var(--accent)}#lage[data-zustand=aus]{border-color:var(--red)}
+#bretter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr));gap:1.2rem;align-items:start}
+.brett{background:#121212;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.etikett{padding:.8rem 1rem .6rem;color:#000;background:linear-gradient(var(--red) 0 6px,var(--accent) 6px 12px,#f2f2f2 12px)}
+.etikett h3{margin:.5rem 0 0;color:#000;line-height:1.2}
+.etikett span{font-size:.85rem}
+.zeile{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 .8rem;padding:.6rem 1rem;border-top:1px solid var(--line);text-decoration:none}
+.zeile:hover{background:#1c1c1c}
+.zeile:focus-visible{outline-offset:-3px}
+.zeile b{font-weight:400}
+.zeile .kurz{grid-row:2;grid-column:2/4;color:var(--muted);font-size:.85rem;line-height:1.4}
+.zeile .wort{font-size:.85rem;color:var(--muted)}
+.zeile[data-zustand=an] .wort{color:var(--text)}
+
+/* Dienstseite */
+.kopf{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;margin-bottom:1rem}
+.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:1.5rem;margin:2rem 0}
+.zwei .zeile{background:#121212;border:1px solid var(--line);border-radius:10px;margin-top:.5rem}
+.geheim{margin-top:1.5rem;padding:1rem 1.2rem;border:1px dashed var(--accent);border-radius:10px}
+dd{overflow-wrap:anywhere}
+
+/* Karte */
+#plan{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3.2rem;margin-top:1.5rem}
+#kabel{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#kabel path{fill:none;stroke:#555;stroke-width:1.5}
+#kabel .braucht{stroke:var(--accent);stroke-width:2.5}#kabel .folge{stroke:var(--red);stroke-width:2.5}#kabel .egal{stroke:#222}
+.spalte{position:relative;display:flex;flex-direction:column;gap:.6rem}
+.spalte p{color:var(--muted);font-size:.8rem;line-height:1.4;min-height:3.4em}
+.knoten{position:relative;display:flex;align-items:center;gap:.6rem;width:100%;min-height:2.75rem;padding:.4rem .7rem;text-align:left;background:#121212;border:1px solid var(--muted);border-radius:8px;color:var(--text);font:inherit;font-size:.9rem;line-height:1.3;overflow-wrap:anywhere;cursor:pointer}
+.knoten.geraet{border-width:2px;border-color:var(--text)}
+.knoten:hover{background:#1c1c1c}
+.knoten[data-rolle=selbst]{background:#f2f2f2;color:#000}
+.knoten[data-rolle=braucht]{border-color:var(--accent)}
+.knoten[data-rolle=folge]{border-color:var(--red)}
+.knoten[data-rolle=egal]{color:var(--muted);border-color:var(--line)}
+#plan-info{margin-top:1.5rem}
+/* bleibt am unteren Rand sichtbar, auch wenn die Karte länger als der Bildschirm ist */
+#plan-info:not(:empty){position:sticky;bottom:0;max-height:45vh;overflow-y:auto;padding:1.2rem 0;border-top:2px solid var(--accent);background:#0a0a0a}
+@media (max-width:900px){#plan{grid-template-columns:1fr;gap:1.6rem}.spalte p{min-height:0}}
+
+/* Befehle */
+.modes{margin-top:.8rem;gap:.4rem}
+.modes button{padding:.4rem .8rem}
+#befehl-liste h3,#treffer-liste h3,#dienst-inhalt>h3{margin:2rem 0 .6rem}
+.befehl{min-width:0;padding:1rem 0;border-top:1px solid var(--line)}
+.befehl h4{font:inherit;font-size:1.05rem}
+.marken{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;font-size:.85rem;color:var(--muted)}
+[data-art=aendert] .art{color:var(--accent)}
+[data-art=vorsicht] .art{color:#000;background:var(--accent);padding:0 .5rem}
+.konsole{display:flex;align-items:stretch;margin:.5rem 0 .7rem;background:#000;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.konsole pre{flex:1;min-width:0;overflow-x:auto;padding:.7rem 1rem;font:inherit;line-height:1.9;scrollbar-width:thin;scrollbar-color:var(--muted) #000}
+.konsole code{font:inherit}
+.konsole input{padding:0 .3rem;max-width:100%;background:#1c1c1c;border:0;border-bottom:2px solid var(--accent);color:var(--accent);font:inherit;box-sizing:content-box}
+.konsole input::-webkit-calendar-picker-indicator{display:none!important}
+.kopieren{flex:none;min-width:6.5rem;padding:0 .9rem;background:#1c1c1c;border:0;border-left:1px solid var(--line);color:var(--text);font:inherit;cursor:pointer}
+.kopieren:hover{background:#f2f2f2;color:#000}
+@media (max-width:600px){.konsole{flex-direction:column}.konsole input{font-size:16px}.kopieren{min-height:2.75rem;border-left:0;border-top:1px solid var(--line)}}
+
+/* Hilfe */
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{padding:.8rem 0;cursor:pointer}
+summary::marker{color:var(--red)}
+summary:hover{color:var(--accent)}
+.schritte{padding:.2rem 0 1rem 2rem}
+.schritte>li{padding:.4rem 0 .6rem .3rem}
+.schritte>li::marker{color:var(--accent)}
+.schritte .befehl{border:0;border-left:2px solid var(--line);padding:.2rem 0 .2rem 1rem;margin:.6rem 0}
+@media (max-width:600px){.schritte{padding-left:1.4rem}.schritte .befehl{margin-left:-1.4rem}}
+#glossar-liste{gap:.7rem 1.5rem}
+@media (max-width:600px){#glossar-liste{grid-template-columns:1fr;gap:0}#glossar-liste dd{margin-bottom:.9rem}}
+
+/* Privat */
+#privat p+p{margin-top:.8rem}
+.knoepfe{display:flex;flex-wrap:wrap;gap:.8rem}
+.knopf{position:relative;padding:.6rem 1.2rem;background:#121212;border:1px solid var(--text);border-radius:99px;color:var(--text);font:inherit;cursor:pointer}
+.knopf:hover{background:var(--text);color:#000}
+.knopf input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.knopf:focus-within,button:focus-visible,summary:focus-visible,.konsole input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Breite Ansicht: ultra rechts über die volle Höhe, der Rest links untereinander */
+.zeile[data-zustand=aus] .wort{color:#ff5a61}
+@media (min-width:1000px){#bretter{grid-template-rows:auto auto 1fr}.brett-ultra{grid-column:2;grid-row:1/4}}
+/* auf dem Handy kurz halten, damit die Karte dahinter bedienbar bleibt */
+@media (max-width:900px){#plan-info:not(:empty){max-height:30vh;padding:.7rem 0;font-size:.9rem;line-height:1.5}}

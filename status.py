@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
-"""Fragt den Minecraft-Proxy nach der Spielerzahl und schreibt status.json.
-Aufruf: python3 status.py /srv/kruemel-test/status.json [host] [port]"""
+"""Fragt den Minecraft-Proxy nach der Spielerzahl und die Dienste fürs Wiki nach
+online/offline und schreibt beides nach status.json.
+Aufruf: python3 status.py /srv/kruemellab/status.json [host] [port]
+
+Die Adressen der Dienste stehen nur auf dem Server in ~/.config/kruemel-wiki/ziele.json,
+Form: {"jellyfin": ["adresse", 1234]}. Veröffentlicht wird pro Dienst nur wahr oder falsch."""
 import json, os, socket, struct, sys, time
+from concurrent.futures import ThreadPoolExecutor
+
+ZIELE = os.path.expanduser("~/.config/kruemel-wiki/ziele.json")
 
 
 def varint(n):
@@ -37,6 +44,27 @@ def players_online(host, port):
     return int(json.loads(data)["players"]["online"])
 
 
+def erreichbar(ziel):
+    for _ in range(2):  # ein verlorenes Paket soll nicht als Ausfall gelten
+        try:
+            with socket.create_connection((ziel[0], int(ziel[1])), timeout=3):
+                return True
+        except OSError:
+            pass
+    return False
+
+
+def dienste():
+    try:
+        with open(ZIELE) as f:
+            ziele = json.load(f)
+        with ThreadPoolExecutor(16) as pool:
+            return dict(zip(ziele, pool.map(erreichbar, ziele.values())))
+    except (OSError, ValueError, AttributeError, TypeError, IndexError) as fehler:
+        print("Dienste nicht geprüft:", fehler, file=sys.stderr)
+        return {}
+
+
 def main():
     target = sys.argv[1]
     host = sys.argv[2] if len(sys.argv) > 2 else "mc.xn--krmel-lva.me"
@@ -46,6 +74,7 @@ def main():
         status.update(online=True, players=players_online(host, port))
     except (OSError, ValueError, KeyError):
         pass
+    status["dienste"] = dienste()
     with open(target + ".tmp", "w") as f:
         json.dump(status, f)
     os.replace(target + ".tmp", target)

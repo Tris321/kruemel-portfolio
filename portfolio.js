@@ -21,7 +21,8 @@ document.getElementById('term').addEventListener('submit', e => {
   if (['home', 'about', 'projects', 'server', 'contact', 'impressum'].includes(c)) {
     out.textContent = 'öffne /' + c;
     location.hash = c;
-  } else if (c === 'help') out.textContent = 'befehle: home, about, projects, server, contact, impressum';
+  } else if (c === 'wiki') location.href = 'wiki/';
+  else if (c === 'help') out.textContent = 'befehle: home, about, projects, server, wiki, contact, impressum';
   else out.textContent = c ? 'befehl nicht gefunden: ' + c : '';
 });
 
