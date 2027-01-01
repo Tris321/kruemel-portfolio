@@ -10,6 +10,12 @@ Die Projects-Seite zeigt alle öffentlichen Repos von GitHub. Pro Repo gibt es d
 - **Foto:** `cover.jpg` im Hauptordner des Repos
 - **Zusätzlicher Link:** Feld „Website“ des Repos, z. B. MakerWorld oder ein Video
 
+Die Karte „homelab“ steht fest in `index.html`, weil sie zu keinem Repo gehört.
+
+## Server
+
+`server/` ist die eigene Seite zum Homelab. Spielerzahl und Status kommen aus `status.json`, das nur auf ultra liegt.
+
 ## Wiki
 
 Das Homelab-Wiki liegt in `wiki/`. Alle Texte, Befehle und Zusammenhänge stehen in `wiki/daten.js`, mehr muss man zum Ergänzen nicht anfassen.

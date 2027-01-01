@@ -11,7 +11,7 @@
 <header>
   <a class="logo" href="#home">krümel<span>.me</span></a>
   <nav aria-label="Hauptnavigation">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#server">Server</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
   </nav>
 </header>
 <main>
@@ -30,46 +30,21 @@
     <h2>about</h2>
     <p>Ich mache gerade eine Ausbildung zum Schreiner und probiere nebenbei Dinge gern selbst aus: vom eigenen Server über eine iOS-App bis zum Lautsprecher aus der Werkstatt. Ich arbeite viel mit KI. Diese Seite ist meine Spielwiese.</p>
     <h3>skills</h3>
-    <div class="skills">
-      <div><h4>ki</h4><ul class="tags"><li>LLMs</li><li>Lokale LLMs</li><li>KI-Tools</li></ul></div>
-      <div><h4>server &amp; netzwerk</h4><ul class="tags"><li>Linux</li><li>Kali Linux</li><li>Docker</li><li>Caddy</li><li>Tailscale</li></ul></div>
-      <div><h4>code &amp; hardware</h4><ul class="tags"><li>HTML, CSS, JavaScript</li><li>SwiftUI</li><li>ESP32</li><li>LED-Steuerung (WLED)</li></ul></div>
-      <div><h4>veranstaltungstechnik</h4><ul class="tags"><li>PA-Systeme</li><li>DMX-Lichtsteuerung</li></ul></div>
-    </div>
-    <h3>lab</h3>
-    <div class="grid">
-      <article><h3>ultra</h3><p>Laptop, läuft als Server.</p><dl><dt>Modell</dt><dd>ASUS Zenbook UX32VD</dd><dt>CPU</dt><dd>Intel Core i7-3517U</dd><dt>RAM</dt><dd>10 GB</dd><dt>Grafik</dt><dd>NVIDIA GT 620M</dd><dt>System</dt><dd>Ubuntu 26.04 LTS</dd></dl></article>
-      <article><h3>nexus</h3><p>Raspberry Pi.</p><dl><dt>Modell</dt><dd>Raspberry Pi 4</dd><dt>RAM</dt><dd>4 GB</dd><dt>System</dt><dd>Debian Linux</dd></dl></article>
-    </div>
-    <p class="links"><a href="wiki/">Wie alles zusammenhängt: zum Homelab-Wiki</a></p>
+    <dl class="skills">
+      <dt>ki</dt><dd>lokale LLMs, KI-Tools</dd>
+      <dt>server</dt><dd>Linux, Docker, Netzwerk</dd>
+      <dt>code</dt><dd>Web, SwiftUI, ESP32</dd>
+      <dt>konsolen</dt><dd>3DS- und Wii-Modding, Homebrew</dd>
+      <dt>licht &amp; ton</dt><dd>PA, DMX, WLED</dd>
+    </dl>
   </section>
 
   <section id="projects">
     <h2>projects</h2>
+    <div class="grid" id="repos">
+      <article><h3>homelab</h3><p>Zwei kleine Server bei mir zu Hause. Darauf laufen diese Website, Minecraft und eine Mediathek.</p><p class="links"><a href="server/">Server ansehen</a></p></article>
+    </div>
     <p id="repo-status" role="status">lade repos ...</p>
-    <div class="grid" id="repos"></div>
-  </section>
-
-  <section id="server">
-    <h2>server</h2>
-    <h3>homelab</h3>
-    <ul class="links-list">
-      <li><a href="wiki/"><span>wiki</span><em>Was hier läuft, wie es zusammenhängt und welche Befehle helfen</em></a></li>
-    </ul>
-    <h3>minecraft</h3>
-    <p class="online"><span class="led" aria-hidden="true"></span>minecraft-netzwerk <strong id="online">–</strong> <span id="online-text">keine daten</span></p>
-    <iframe id="map" title="BlueMap-Karte vom Minecraft-Server" data-src="https://xn--krmel-lva.me/karte/ansicht/#world:270:65:10:280:0.6:0.83:0:0:perspective" allowfullscreen></iframe>
-    <p class="maplink"><a href="https://xn--krmel-lva.me/karte/ansicht/#world:270:65:10:280:0.6:0.83:0:0:perspective" target="_blank" rel="noopener">karte groß öffnen ↗</a></p>
-    <div class="modes" role="group" aria-label="Minigame-Stats">
-      <button type="button" data-show="smash" aria-pressed="true"><svg class="px" viewBox="0 0 7 7" fill="#d71921" aria-hidden="true"><path d="M0 0h1v1h-1zM3 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1z"/></svg>smash</button>
-      <button type="button" data-show="battleroyale" aria-pressed="false"><svg class="px" viewBox="0 0 7 7" fill="#ff8a75" aria-hidden="true"><path d="M3 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM3 6h1v1h-1z"/></svg>battle royale</button>
-      <button type="button" data-show="skywars" aria-pressed="false"><svg class="px" viewBox="0 0 7 7" fill="#f2f2f2" aria-hidden="true"><path d="M2 1h1v1h-1zM3 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1z"/></svg>skywars</button>
-    </div>
-    <div class="board">
-      <div data-mode="smash"><ol class="ranking"></ol></div>
-      <div data-mode="battleroyale" hidden><ol class="ranking"></ol></div>
-      <div data-mode="skywars" hidden><p>kommt bald</p></div>
-    </div>
   </section>
 
   <section id="contact">

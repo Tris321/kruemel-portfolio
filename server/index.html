@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Tristans Homelab: zwei kleine Server, Minecraft und was sonst noch läuft.">
+<title>Server · krümel.me</title>
+<link rel="stylesheet" href="../portfolio.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="../">krümel<span>.me</span></a>
+  <nav aria-label="Hauptnavigation"><a href="../">Home</a><a href="./" aria-current="page">Server</a><a href="../wiki/">Wiki</a></nav>
+</header>
+<main>
+  <section id="server">
+    <h2>server</h2>
+    <p>Mein Homelab: ein alter Laptop und ein Raspberry Pi. Alles selbst eingerichtet, läuft bei mir zu Hause.</p>
+    <ul class="dienste" id="dienste" aria-label="Was gerade läuft">
+      <li data-dienst="website"><span class="led" aria-hidden="true"></span>Website<em>…</em></li>
+      <li data-dienst="mc-proxy"><span class="led" aria-hidden="true"></span>Minecraft<em>…</em></li>
+      <li data-dienst="jellyfin"><span class="led" aria-hidden="true"></span>Mediathek<em>…</em></li>
+      <li data-dienst="homeassistant"><span class="led" aria-hidden="true"></span>Smart Home<em>…</em></li>
+    </ul>
+
+    <h3>minecraft</h3>
+    <p class="online"><span class="led" aria-hidden="true"></span><strong id="online">–</strong> <span id="online-text">keine daten</span></p>
+    <ul class="links-list">
+      <li><a href="/stats/"><span>statistik</span><em>Wer am längsten spielt und am öftesten stirbt</em></a></li>
+      <li><a href="https://xn--krmel-lva.me/karte/ansicht/#world:270:65:10:280:0.6:0.83:0:0:perspective"><span>weltkarte</span><em>Die Welt in 3D ansehen</em></a></li>
+    </ul>
+
+    <h3>geräte</h3>
+    <div class="grid">
+      <article><h3>ultra</h3><p>Alter Laptop. Hier laufen Website und Minecraft.</p><dl><dt>Modell</dt><dd>ASUS Zenbook UX32VD</dd><dt>CPU</dt><dd>Core i7-3517U</dd><dt>RAM</dt><dd>10 GB</dd><dt>System</dt><dd>Ubuntu 26.04 LTS</dd></dl></article>
+      <article><h3>nexus</h3><p>Kleiner Rechner für Filme und Smart Home.</p><dl><dt>Modell</dt><dd>Raspberry Pi 4</dd><dt>RAM</dt><dd>4 GB</dd><dt>System</dt><dd>Debian Linux</dd></dl></article>
+    </div>
+
+    <h3>mehr dazu</h3>
+    <ul class="links-list">
+      <li><a href="../wiki/"><span>wiki</span><em>Wie alles zusammenhängt und welche Befehle helfen</em></a></li>
+    </ul>
+  </section>
+</main>
+<footer>© <span id="year">2027</span> krümel.me · <a href="../#impressum">impressum</a></footer>
+<script src="server.js"></script>
+</body>
+</html>
