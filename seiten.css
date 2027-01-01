@@ -1,0 +1,43 @@
+/* Unterseiten von krümel.me. Ergänzt portfolio.css (Farben, Schriften, Fenster). */
+:root{color-scheme:dark}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:3;padding:.5rem 1rem;background:#000}
+main>section{max-width:68rem}
+main h1{font-size:clamp(2rem,6vw,2.6rem);line-height:1.15;margin:0 0 1.2rem;text-transform:none;overflow-wrap:anywhere}
+main h1::before{content:"> ";color:var(--red)}
+main h2{font-size:1.5rem;margin:2.2rem 0 .8rem;color:var(--accent)}main h2::before{content:none}
+.leise{color:var(--muted)}
+[role=alert]{margin-bottom:1.2rem;padding:.7rem 1rem;border-left:4px solid var(--red);background:#1a0d0e}
+
+/* Knöpfe und Formulare */
+button,.knopf{display:inline-block;min-height:2.75rem;padding:.55rem 1.3rem;background:#121212;border:1px solid var(--text);border-radius:99px;color:var(--text);font:inherit;text-decoration:none;cursor:pointer}
+button:hover,.knopf:hover{background:var(--text);color:#000}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+label{color:var(--accent)}
+input:not([type=checkbox],[type=hidden]),select{display:block;width:100%;min-height:2.75rem;margin:.2rem 0 1rem;padding:.5rem .8rem;background:#000;border:1px solid var(--muted);border-radius:10px;color:var(--text);font:inherit;font-size:16px}
+input:focus,select:focus{border-color:var(--accent)}
+small{display:block;margin:-.6rem 0 1rem;color:var(--muted);font-size:.85rem}
+.formular{max-width:30rem;margin-top:1.8rem;padding:1.3rem;background:#121212;border:1px solid var(--line);border-radius:14px}
+.formular button{margin-top:.4rem}
+
+/* Statistik */
+.werkzeug{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:.3rem 2rem;margin-top:1.4rem}
+.werkzeug label{flex:0 1 24rem}
+.werkzeug select{margin-bottom:0}
+.rang{width:100%;margin-top:1.5rem;border-collapse:collapse}
+.rang th{padding:.5rem .6rem;text-align:left;font-weight:400;color:var(--muted);border-bottom:1px solid var(--muted)}
+.rang td{padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.rang th:first-child,.rang td:first-child{width:4.2rem;color:var(--muted)}
+.rang th:last-child,.rang td:last-child{text-align:right}
+.rang td:last-child{white-space:nowrap}
+.rang td:nth-child(2){overflow-wrap:anywhere}
+.balken{display:block;height:6px;margin-top:.45rem;background:#1c1c1c}
+.balken i{display:block;height:100%;background:var(--accent)}
+.rang tbody tr:first-child td{font-size:1.15rem;color:var(--text)}
+.rang tbody tr:first-child .balken i{background:var(--red)}
+@media (max-width:600px){.rang td,.rang tbody tr:first-child td{font-size:.9rem}.rang th:first-child,.rang td:first-child{width:2.6rem;padding-left:0}.rang th:last-child,.rang td:last-child{padding-right:0}.rang th:first-child{font-size:0}}
+
+/* Einladung */
+.code{display:block;width:fit-content;max-width:100%;margin:1.5rem 0 1rem;padding:.9rem 1.3rem;background:#f2f2f2;color:#000;border-top:12px solid var(--red);border-radius:10px;font-size:clamp(1rem,4.4vw,1.5rem);overflow-wrap:anywhere;user-select:all}
+.nach{margin-top:1.5rem}

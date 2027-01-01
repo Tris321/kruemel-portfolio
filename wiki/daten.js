@@ -118,7 +118,7 @@ const WIKI = {
       kurz: 'BlueMap, die Welt im Browser',
       text: 'Zeigt die SMP-Welt als 3D-Karte. Sie läuft im SMP-Server mit: Ist der aus, ist auch die Karte weg.',
       braucht: ['mc-smp', 'caddy'], such: 'bluemap map 3d',
-      links: [['Karte öffnen', 'https://xn--krmel-lva.me/karte/']],
+      links: [['Karte öffnen', 'https://xn--krmel-lva.me/karte/ansicht/#world:270:65:10:280:0.6:0.83:0:0:perspective']],
       defekt: [{ t: 'Zuerst den SMP-Server prüfen, denn dort läuft die Karte mit.', d: 'mc-smp' }] },
     { id: 'stats', name: 'Spielerstatistik', ort: 'ultra',
       kurz: 'Spielzeit, Tode, Mob-Kills',
